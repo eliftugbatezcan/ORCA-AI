@@ -1,0 +1,32 @@
+# Bagimliliklar
+node_modules/
+
+# TypeScript build cache
+*.tsbuildinfo
+
+# Ortam / gizli dosyalar
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Log ve gecici dosyalar
+*.log
+npm-debug.log*
+.vite/
+
+# Editor / isletim sistemi
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Claude Code yerel ayarlari
+.claude/settings.local.json
+
+# Not: dist/ bilerek izleniyor - stantta dist/index.html cift tiklanarak acilir.

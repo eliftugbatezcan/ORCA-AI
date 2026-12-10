@@ -1,0 +1,50 @@
+@import 'tailwindcss';
+@import './tokens.css';
+
+/* Fontlar npm paketinden gomulur - hicbir CDN cagrisi yok (K-1). */
+@import '@fontsource/ibm-plex-sans/400.css';
+@import '@fontsource/ibm-plex-sans/500.css';
+@import '@fontsource/ibm-plex-sans/600.css';
+@import '@fontsource/ibm-plex-mono/400.css';
+@import '@fontsource/ibm-plex-mono/500.css';
+@import 'uplot/dist/uPlot.min.css';
+
+@theme {
+  --color-deep: var(--bg-deep);
+  --color-panel: var(--bg-panel);
+  --color-raised: var(--bg-raised);
+  --color-line: var(--line);
+  --color-txt: var(--text);
+  --color-dim: var(--text-dim);
+  --color-accent: var(--accent);
+  --color-warn: var(--warn);
+  --color-danger: var(--danger);
+  --color-raw: var(--raw-signal);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+}
+
+html, body, #root { height: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg-deep);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.45;
+  overflow: hidden; /* Bolum 11: kaydirma cubugu cikmaz */
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Kural: ekrandaki her sayi mono (Bolum 6). */
+.num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* uPlot koyu tema uyarlamasi */
+.u-select { background: rgba(45, 225, 194, 0.12); }
+.u-cursor-x, .u-cursor-y { border-color: var(--line) !important; }

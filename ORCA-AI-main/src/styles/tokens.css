@@ -1,0 +1,70 @@
+/* RAD-SHIELD konsol tokenlari - Bolum 6 gorsel dili.
+   Tek kaynak burasi; bilesenlerde ham hex YAZILMAZ. */
+:root {
+  --bg-deep: #070b14;
+  --bg-panel: #0d1524;
+  --bg-raised: #142033;
+  --line: #1e2d44;
+  --text: #d9e2f0;
+  --text-dim: #6b7c99;
+  --accent: #2de1c2;
+  --warn: #f5a524;
+  --danger: #ff5c5c;
+  --raw-signal: #3d5273;
+
+  /* Yerlesim olculeri - 1920x1080 hedefi (Bolum 4 taslagi) */
+  --h-topbar: 56px;
+  --h-bottombar: 84px;
+  --w-sidebar: 260px;
+  --h-chart: 340px;
+  --h-residual: 90px;
+  --h-pipeline: 132px;
+  --pad-center: 16px;
+  --gap-a: 8px;
+  --gap-b: 14px;
+  --h-channel-row: 76px;
+
+  --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  --dur-fast: 140ms;
+  --dur-panel: 240ms;
+}
+
+/* 1440x900: kaydirma cubugu cikmadan sigacak sekilde kucultulur (R: Bolum 11) */
+@media (max-height: 940px), (max-width: 1600px) {
+  :root {
+    --h-topbar: 48px;
+    --h-bottombar: 72px;
+    --w-sidebar: 220px;
+    --h-chart: 250px;
+    --h-residual: 74px;
+    --h-pipeline: 112px;
+    --h-channel-row: 64px;
+    --pad-center: 12px;
+  }
+}
+
+/* Stant hedefi 1920x1080'dir, ama gelistirme sirasinda (ornegin VS Code
+   icindeki bir tarayici paneli) pencere bundan cok daha kisa olabilir. Sabit
+   piksel yigininin sigmadigi durumda `section`'a eklenen overflow-y:auto zaten
+   tasmayi alt seridin ustune bulasmaktan koruyor (App.tsx) - bu kirilma noktasi
+   ise oncelikle kaydirmaya hic gerek kalmadan sigmasini saglar. */
+@media (max-height: 720px) {
+  :root {
+    --h-topbar: 40px;
+    --h-bottombar: 56px;
+    --w-sidebar: 200px;
+    --h-chart: 170px;
+    --h-residual: 52px;
+    --h-pipeline: 84px;
+    --h-channel-row: 44px;
+    --pad-center: 8px;
+    --gap-a: 6px;
+    --gap-b: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-fast: 0ms; --dur-panel: 0ms; }
+}
